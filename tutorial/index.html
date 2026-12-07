@@ -1,0 +1,1069 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An Efficient, Easy-to-Use DSL for Solving Graph Problems">
+      
+      
+      
+        <link rel="canonical" href="https://nash-raf.github.io/Graph-language-site/tutorial/">
+      
+      
+        <link rel="prev" href="../language/">
+      
+      
+        <link rel="next" href="../algorithms/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Worked Example - GraphEasy</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#worked-example-bron-kerbosch" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="GraphEasy" class="md-header__button md-logo" aria-label="GraphEasy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            GraphEasy
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Worked Example
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="GraphEasy" class="md-nav__button md-logo" aria-label="GraphEasy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    GraphEasy
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Language Manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#example-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Graph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#complete-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete Program
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graph-declaration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graph Declaration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-three-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Three Sets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#function-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Function Definition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#base-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Base Case
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-copy-of-candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working Copy Of Candidates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#candidate-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Candidate Loop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finding-neighbors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding Neighbors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-the-candidate-to-the-clique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add The Candidate To The Clique
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restrict-future-candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restrict Future Candidates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recurse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recurse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#move-vertex-from-p-to-x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Move Vertex From P To X
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-program-prints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What The Program Prints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-this-shows-grapheasy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why This Shows GraphEasy
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#example-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Graph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#complete-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete Program
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graph-declaration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graph Declaration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-three-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Three Sets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#function-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Function Definition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#base-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Base Case
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-copy-of-candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working Copy Of Candidates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#candidate-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Candidate Loop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finding-neighbors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding Neighbors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-the-candidate-to-the-clique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add The Candidate To The Clique
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restrict-future-candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restrict Future Candidates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recurse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recurse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#move-vertex-from-p-to-x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Move Vertex From P To X
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-program-prints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What The Program Prints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-this-shows-grapheasy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why This Shows GraphEasy
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="worked-example-bron-kerbosch">Worked Example: Bron-Kerbosch</h1>
+<p>This walkthrough builds a <strong>Bron-Kerbosch maximal clique</strong> program one step at a time.</p>
+<p>Bron-Kerbosch is a good first GraphEasy example because it uses the parts of the language that make GraphEasy different:</p>
+<ul>
+<li>graph declarations</li>
+<li>functions</li>
+<li>sets</li>
+<li>set intersection</li>
+<li>recursion</li>
+<li>neighbor traversal</li>
+</ul>
+<p>A <strong>clique</strong> is a set of vertices where every vertex is connected to every other vertex. A <strong>maximal clique</strong> is a clique that cannot be made larger by adding another vertex.</p>
+<h2 id="example-graph">Example Graph</h2>
+<p>The example graph has a triangle and one extra edge:</p>
+<pre><code class="language-text">0 1
+1 2
+0 2
+2 3
+</code></pre>
+<p>Vertices <code>0</code>, <code>1</code>, and <code>2</code> form a triangle. Vertex <code>3</code> connects only to vertex <code>2</code>.</p>
+<p>GraphEasy treats a graph as undirected unless the <code>directed</code> flag is set, so each undirected edge is written once.</p>
+<h2 id="complete-program">Complete Program</h2>
+<pre><code class="language-graph">fn set neighborsOf(graph G, int v) {
+    set Nv = {};
+    for u in G.neighbors(v) {
+        Nv.add(u);
+    }
+    return Nv;
+}
+
+fn int bronKerbosch(graph G, set R, set P, set X) {
+    if (P.size() == 0 &amp;&amp; X.size() == 0) {
+        print &quot;maximal clique&quot;;
+        print R.size();
+        return 0;
+    }
+
+    set P_work = P;
+
+    while (P_work.size() &gt; 0) {
+        int v = P_work.pop();
+
+        set Nv = neighborsOf(G, v);
+
+        set R_new = R;
+        R_new.add(v);
+
+        set P_new = P intersect Nv;
+        set X_new = X intersect Nv;
+
+        bronKerbosch(G, R_new, P_new, X_new);
+
+        P.remove(v);
+        X.add(v);
+    }
+
+    return 0;
+}
+
+graph G = load(&quot;bk_edges.txt&quot;);
+
+set R = {};
+set P = G.nodes;
+set X = {};
+
+bronKerbosch(G, R, P, X);
+</code></pre>
+<h2 id="graph-declaration">Graph Declaration</h2>
+<pre><code class="language-graph">graph G = load(&quot;bk_edges.txt&quot;);
+</code></pre>
+<p>This loads the edge-list file into a graph named <code>G</code>.</p>
+<p>The graph object gives access to useful graph members:</p>
+<pre><code class="language-graph">G.nodes
+G.vertices
+G.edges
+</code></pre>
+<p>In this program, <code>G.nodes</code> is used to initialize the starting candidate set.</p>
+<h2 id="the-three-sets">The Three Sets</h2>
+<p>Bron-Kerbosch uses three sets:</p>
+<pre><code class="language-graph">set R = {};
+set P = G.nodes;
+set X = {};
+</code></pre>
+<p>Their meanings are:</p>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R</code></td>
+<td>The clique currently being built</td>
+</tr>
+<tr>
+<td><code>P</code></td>
+<td>Candidate vertices that can still be added</td>
+</tr>
+<tr>
+<td><code>X</code></td>
+<td>Vertices already considered for this branch</td>
+</tr>
+</tbody>
+</table>
+<p>At the start:</p>
+<ul>
+<li><code>R</code> is empty</li>
+<li><code>P</code> contains all vertices</li>
+<li><code>X</code> is empty</li>
+</ul>
+<p>The call starts the recursion:</p>
+<pre><code class="language-graph">bronKerbosch(G, R, P, X);
+</code></pre>
+<h2 id="function-definition">Function Definition</h2>
+<pre><code class="language-graph">fn int bronKerbosch(graph G, set R, set P, set X) {
+</code></pre>
+<p>GraphEasy functions begin with <code>fn</code>, then the return type, function name, and parameters.</p>
+<p>This function receives:</p>
+<ul>
+<li>a graph <code>G</code></li>
+<li>the current clique set <code>R</code></li>
+<li>the candidate set <code>P</code></li>
+<li>the excluded set <code>X</code></li>
+</ul>
+<p>It returns an <code>int</code>. The return value is not important here; <code>0</code> is used only to finish the function.</p>
+<h2 id="base-case">Base Case</h2>
+<pre><code class="language-graph">if (P.size() == 0 &amp;&amp; X.size() == 0) {
+    print &quot;maximal clique&quot;;
+    print R.size();
+    return 0;
+}
+</code></pre>
+<p>If <code>P</code> is empty, there are no more candidates to add.</p>
+<p>If <code>X</code> is also empty, then this branch has found a maximal clique. The current clique is <code>R</code>, so the program prints <code>R.size()</code>.</p>
+<h2 id="working-copy-of-candidates">Working Copy Of Candidates</h2>
+<pre><code class="language-graph">set P_work = P;
+</code></pre>
+<p>The algorithm needs to iterate through the current candidates while also modifying <code>P</code>. <code>P_work</code> is a copy used for loop control.</p>
+<h2 id="candidate-loop">Candidate Loop</h2>
+<pre><code class="language-graph">while (P_work.size() &gt; 0) {
+    int v = P_work.pop();
+</code></pre>
+<p>The loop continues until every candidate in <code>P_work</code> has been tried.</p>
+<p><code>pop()</code> removes and returns one vertex from the set. That vertex is named <code>v</code>.</p>
+<h2 id="finding-neighbors">Finding Neighbors</h2>
+<pre><code class="language-graph">set Nv = neighborsOf(G, v);
+</code></pre>
+<p>The helper function <code>neighborsOf</code> returns the neighbors of <code>v</code>.</p>
+<p>Here is the full helper:</p>
+<pre><code class="language-graph">fn set neighborsOf(graph G, int v) {
+    set Nv = {};
+    for u in G.neighbors(v) {
+        Nv.add(u);
+    }
+    return Nv;
+}
+</code></pre>
+<p>The neighbor loop does the work:</p>
+<pre><code class="language-graph">for u in G.neighbors(v) {
+    Nv.add(u);
+}
+</code></pre>
+<p><code>G.neighbors(v)</code> walks the adjacency of <code>v</code>, so each <code>u</code> is added to the set
+exactly once and <code>v</code> itself is never included.</p>
+<h2 id="add-the-candidate-to-the-clique">Add The Candidate To The Clique</h2>
+<pre><code class="language-graph">set R_new = R;
+R_new.add(v);
+</code></pre>
+<p><code>R_new</code> is the clique for the recursive branch where <code>v</code> is included.</p>
+<p>The original <code>R</code> is kept unchanged for other branches.</p>
+<h2 id="restrict-future-candidates">Restrict Future Candidates</h2>
+<pre><code class="language-graph">set P_new = P intersect Nv;
+set X_new = X intersect Nv;
+</code></pre>
+<p>This is the central Bron-Kerbosch rule.</p>
+<p>After adding <code>v</code>, the next clique can only use vertices connected to <code>v</code>. Therefore:</p>
+<ul>
+<li><code>P_new</code> keeps only candidate vertices that are also neighbors of <code>v</code></li>
+<li><code>X_new</code> keeps only excluded vertices that are also neighbors of <code>v</code></li>
+</ul>
+<p>This is how the algorithm preserves the clique property.</p>
+<h2 id="recurse">Recurse</h2>
+<pre><code class="language-graph">bronKerbosch(G, R_new, P_new, X_new);
+</code></pre>
+<p>The recursion passes the same graph. The candidate sets <code>P_new</code> and <code>X_new</code>
+already restrict the branch to neighbors of <code>v</code>, so no filtered subgraph has to
+be built. With <code>v</code> added to <code>R_new</code>, every recursive call works on a clique.</p>
+<h2 id="move-vertex-from-p-to-x">Move Vertex From P To X</h2>
+<pre><code class="language-graph">P.remove(v);
+X.add(v);
+</code></pre>
+<p>After the recursive call finishes, <code>v</code> has been fully explored for the current branch.</p>
+<p>The algorithm removes it from <code>P</code> and adds it to <code>X</code>, so the same clique is not reported again through another branch.</p>
+<h2 id="what-the-program-prints">What The Program Prints</h2>
+<p>For the example graph:</p>
+<pre><code class="language-text">0 1
+1 2
+0 2
+2 3
+</code></pre>
+<p>the maximal cliques are:</p>
+<pre><code class="language-text">{0, 1, 2}
+{2, 3}
+</code></pre>
+<p>So the program prints clique sizes:</p>
+<pre><code class="language-text">maximal clique
+3
+maximal clique
+2
+</code></pre>
+<p>The order may differ depending on set pop order, but the clique sizes are the same.</p>
+<h2 id="why-this-shows-grapheasy">Why This Shows GraphEasy</h2>
+<p>This one algorithm introduces the main language ideas:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Graph loading</td>
+<td><code>graph G = load("bk_edges.txt");</code></td>
+</tr>
+<tr>
+<td>Sets</td>
+<td><code>set P = G.nodes;</code></td>
+</tr>
+<tr>
+<td>Set methods</td>
+<td><code>R_new.add(v);</code>, <code>P.remove(v);</code></td>
+</tr>
+<tr>
+<td>Set algebra</td>
+<td><code>P intersect Nv</code></td>
+</tr>
+<tr>
+<td>Functions</td>
+<td><code>fn set neighborsOf(...)</code></td>
+</tr>
+<tr>
+<td>Recursion</td>
+<td><code>bronKerbosch(G, R_new, P_new, X_new);</code></td>
+</tr>
+<tr>
+<td>Neighbor traversal</td>
+<td><code>for u in G.neighbors(v) { ... }</code></td>
+</tr>
+</tbody>
+</table>
+<p>The program stays in graph terms throughout. Nobody writes CSR arrays or index arithmetic by hand; the compiler and runtime handle the storage underneath.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

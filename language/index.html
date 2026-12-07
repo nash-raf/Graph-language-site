@@ -1,0 +1,1952 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An Efficient, Easy-to-Use DSL for Solving Graph Problems">
+      
+      
+      
+        <link rel="canonical" href="https://nash-raf.github.io/Graph-language-site/language/">
+      
+      
+        <link rel="prev" href="../getting-started/">
+      
+      
+        <link rel="next" href="../tutorial/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Language Manual - GraphEasy</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-grapheasy-programming-language" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="GraphEasy" class="md-header__button md-logo" aria-label="GraphEasy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            GraphEasy
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Language Manual
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="GraphEasy" class="md-nav__button md-logo" aria-label="GraphEasy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    GraphEasy
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Language Manual
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Language Manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Basics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#statements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Statements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#primitive-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primitive Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arrays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arrays
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expressions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expressions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printing-and-timing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Printing And Timing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graph-data-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graph Data Model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Graph Data Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#loading-edge-list-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loading Edge-List Files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inline-graphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inline Graphs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#directed-graphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Directed Graphs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weighted-graphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weighted Graphs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graph-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graph Members
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control Flow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Control Flow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conditionals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditionals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#while-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        While Loops
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#swap-and-sleep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Swap And Sleep
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graph-traversal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graph Traversal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Graph Traversal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vertices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vertices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edges
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neighbors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neighbors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-iteration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set Iteration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graph-comprehension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graph Comprehension
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graph-mutation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graph Mutation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#built-in-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built-In Functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#built-in-queries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built-In Queries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#static-visualization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static Visualization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Static Visualization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layouts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-complete-drawing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A Complete Drawing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vertex-colors-and-sizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vertex Colors And Sizes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edge-labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edge Labels
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#complete-example-bron-kerbosch-neighbor-helper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete Example: Bron-Kerbosch Neighbor Helper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#current-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current Notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Basics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#statements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Statements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#primitive-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primitive Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arrays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arrays
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expressions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expressions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printing-and-timing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Printing And Timing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graph-data-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graph Data Model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Graph Data Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#loading-edge-list-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loading Edge-List Files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inline-graphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inline Graphs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#directed-graphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Directed Graphs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weighted-graphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weighted Graphs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graph-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graph Members
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control Flow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Control Flow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conditionals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditionals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#while-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        While Loops
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#swap-and-sleep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Swap And Sleep
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graph-traversal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graph Traversal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Graph Traversal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vertices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vertices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edges
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neighbors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neighbors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-iteration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set Iteration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graph-comprehension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graph Comprehension
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graph-mutation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graph Mutation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#built-in-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built-In Functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#built-in-queries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built-In Queries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#static-visualization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static Visualization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Static Visualization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layouts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-complete-drawing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A Complete Drawing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vertex-colors-and-sizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vertex Colors And Sizes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edge-labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edge Labels
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#complete-example-bron-kerbosch-neighbor-helper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete Example: Bron-Kerbosch Neighbor Helper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#current-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current Notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="the-grapheasy-programming-language">The GraphEasy Programming Language</h1>
+<p>This manual describes GraphEasy as a language for writing graph algorithms and
+graph filters. It follows the same idea as a language reference: start with
+ordinary program syntax, then move into graph-specific features.</p>
+<p>GraphEasy programs are written in <code>.graph</code> files. A typical program declares a
+graph, creates arrays or sets, traverses the graph, and prints or draws the
+result.</p>
+<pre><code class="language-graph">graph G = load(&quot;edgelist.txt&quot;);
+
+int n = numVertices(G);
+int degree[n];
+
+for v in G.nodes {
+  degree[v] = 0;
+}
+
+for (u, v) in G.edges {
+  degree[u] = degree[u] + 1;
+}
+
+print degree[0];
+</code></pre>
+<h2 id="basics">Basics</h2>
+<h3 id="statements">Statements</h3>
+<p>A program is a sequence of statements and function definitions. Statements end with semicolons unless they are blocks such as <code>if</code>, <code>while</code>, or function bodies.</p>
+<p>Common statement forms are:</p>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Graph declaration</td>
+<td><code>graph G = load("g.txt");</code></td>
+</tr>
+<tr>
+<td>Variable declaration</td>
+<td><code>int source = 0;</code></td>
+</tr>
+<tr>
+<td>Array declaration</td>
+<td><code>real rank[n];</code></td>
+</tr>
+<tr>
+<td>Set declaration</td>
+<td><code>set frontier = {0};</code></td>
+</tr>
+<tr>
+<td>Assignment</td>
+<td><code>dist[v] = nd;</code></td>
+</tr>
+<tr>
+<td>Conditional</td>
+<td><code>if (changed == 1) { ... }</code></td>
+</tr>
+<tr>
+<td>Loop</td>
+<td><code>while (round &lt; 20) { ... }</code></td>
+</tr>
+<tr>
+<td>Graph traversal</td>
+<td><code>for v in G.nodes { ... }</code></td>
+</tr>
+<tr>
+<td>Drawing</td>
+<td><code>draw G to "out.png";</code></td>
+</tr>
+<tr>
+<td>Printing</td>
+<td><code>print numVertices(G);</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="comments">Comments</h3>
+<p>GraphEasy supports line comments and block comments.</p>
+<pre><code class="language-graph">// one-line comment
+
+/*
+  multi-line comment
+*/
+</code></pre>
+<h3 id="primitive-types">Primitive Types</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td>Integer values, vertex ids, counters, array indices</td>
+</tr>
+<tr>
+<td><code>real</code></td>
+<td>Floating-point values such as PageRank scores</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td>Boolean values</td>
+</tr>
+<tr>
+<td><code>string</code></td>
+<td>Text values</td>
+</tr>
+<tr>
+<td><code>vertex</code></td>
+<td>Vertex-typed value</td>
+</tr>
+<tr>
+<td><code>edge</code></td>
+<td>Edge-typed value</td>
+</tr>
+<tr>
+<td><code>graph</code></td>
+<td>Graph value</td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td>Collection of integer elements, normally vertices</td>
+</tr>
+</tbody>
+</table>
+<h3 id="variables">Variables</h3>
+<p>Variables are declared with a type, name, and optional initializer.</p>
+<pre><code class="language-graph">int source = 0;
+real damping = 0.85;
+bool active = true;
+string label = &quot;bfs&quot;;
+</code></pre>
+<h3 id="arrays">Arrays</h3>
+<p>Arrays use C-like syntax.</p>
+<pre><code class="language-graph">int n = numVertices(G);
+int parent[n];
+real rank[n];
+int table[4][4];
+
+parent[0] = 0;
+table[1][2] = 7;
+</code></pre>
+<p>One-dimensional arrays can be initialized with a literal.</p>
+<pre><code class="language-graph">int colors[6] = [1, 2, 1, 3, 2, 3];
+</code></pre>
+<h3 id="expressions">Expressions</h3>
+<p>GraphEasy supports arithmetic, comparison, logical operations, array access, set operations, function calls, and parentheses.</p>
+<pre><code class="language-graph">int x = 2 + 3 * 4;
+real y = (1.0 - damping) / n;
+bool ok = dist[v] != INF &amp;&amp; active;
+int c = colors[v];
+</code></pre>
+<p>Supported operators include:</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Operators</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arithmetic</td>
+<td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code></td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></td>
+</tr>
+<tr>
+<td>Logical</td>
+<td><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>INF</code> is available as a large integer sentinel for algorithms such as SSSP.</p>
+<h3 id="functions">Functions</h3>
+<p>Functions start with <code>fn</code>, followed by a return type, name, parameters, and a block.</p>
+<pre><code class="language-graph">fn int minValue(int a, int b) {
+  if (a &lt; b) {
+    return a;
+  }
+  return b;
+}
+
+int m = minValue(3, 5);
+</code></pre>
+<p>Functions can return <code>int</code>, <code>real</code>, <code>bool</code>, <code>string</code>, <code>vertex</code>, <code>edge</code>, <code>graph</code>, <code>set</code>, or <code>void</code>.</p>
+<pre><code class="language-graph">fn set neighborsOf(graph G, int v) {
+  set Nv = {};
+  for u in G.neighbors(v) {
+    Nv.add(u);
+  }
+  return Nv;
+}
+</code></pre>
+<h3 id="printing-and-timing">Printing And Timing</h3>
+<p>Use <code>print</code> for strings, expressions, arrays, and graph summaries.</p>
+<pre><code class="language-graph">print &quot;done&quot;;
+print numVertices(G);
+print parent[0];
+print edges of G;
+print nodes of G;
+print graph of G;
+</code></pre>
+<p><code>timer()</code> returns a real-valued timestamp. A simple timing pattern is:</p>
+<pre><code class="language-graph">real t0 = timer();
+// algorithm body
+real t1 = timer();
+print t1 - t0;
+</code></pre>
+<h2 id="graph-data-model">Graph Data Model</h2>
+<h3 id="loading-edge-list-files">Loading Edge-List Files</h3>
+<p>The normal declaration names the graph and loads a plain text edge-list file in
+one statement:</p>
+<pre><code class="language-graph">graph G = load(&quot;graph.txt&quot;);
+</code></pre>
+<p>An unweighted file has two integer columns:</p>
+<pre><code class="language-text">0 1
+1 2
+2 3
+</code></pre>
+<p>A weighted file has three integer columns:</p>
+<pre><code class="language-text">0 1 7
+1 2 3
+2 3 5
+</code></pre>
+<h3 id="inline-graphs">Inline Graphs</h3>
+<p>Graphs can also be written directly in the program. The block form is what the
+existing benchmark programs use.</p>
+<pre><code class="language-graph">graph G {
+  nodes: 0, 1, 2, 3;
+  edges: 0-&gt;1, 1-&gt;2, 2-&gt;3;
+};
+
+graph F {
+  edges: file &quot;graph.txt&quot;;
+};
+</code></pre>
+<h3 id="directed-graphs">Directed Graphs</h3>
+<p>Direction is a <code>directed</code> flag. Written as a prefix, it applies to the whole
+declaration:</p>
+<pre><code class="language-graph">directed graph D = load(&quot;directed.txt&quot;);
+</code></pre>
+<p>Inside a block it is a property:</p>
+<pre><code class="language-graph">graph D {
+  directed: true;
+  edges: file &quot;directed.txt&quot;;
+};
+</code></pre>
+<p>For a directed graph, an input line <code>u v</code> creates only <code>u -&gt; v</code>. For an
+undirected graph, the same line is available from both <code>u</code> and <code>v</code>.</p>
+<h3 id="weighted-graphs">Weighted Graphs</h3>
+<p>Weighted input uses the <code>weighted</code> flag:</p>
+<pre><code class="language-graph">weighted graph W = load(&quot;weighted.txt&quot;);
+</code></pre>
+<p>The block form marks a weighted graph with a trailing <code>TRUE</code>:</p>
+<pre><code class="language-graph">graph W {
+  edges: file &quot;weighted.txt&quot;;
+  TRUE
+};
+</code></pre>
+<p>Both flags can be combined when a graph is directed and weighted:</p>
+<pre><code class="language-graph">directed weighted graph Signed = load(&quot;signed.txt&quot;);
+</code></pre>
+<p>If a graph is unweighted, <code>weight(G, u, v)</code> behaves as weight <code>1</code> for existing edges.</p>
+<h3 id="graph-members">Graph Members</h3>
+<p>Graph vertices and edges can be used as sets.</p>
+<pre><code class="language-graph">set V = G.nodes;
+set W = G.vertices;
+set E = G.edges;
+</code></pre>
+<p><code>G.nodes</code> and <code>G.vertices</code> are aliases for the vertex set.</p>
+<h2 id="control-flow">Control Flow</h2>
+<h3 id="conditionals">Conditionals</h3>
+<pre><code class="language-graph">if (dist[v] &gt; nd) {
+  dist[v] = nd;
+} else {
+  print &quot;no update&quot;;
+}
+</code></pre>
+<h3 id="while-loops">While Loops</h3>
+<pre><code class="language-graph">while (changed == 1) {
+  changed = 0;
+}
+</code></pre>
+<p><code>break;</code> and <code>continue;</code> can be used inside loop bodies.</p>
+<h3 id="swap-and-sleep">Swap And Sleep</h3>
+<p><code>swap(a, b);</code> swaps two variables. <code>sleep(x);</code> pauses execution for <code>x</code>.</p>
+<pre><code class="language-graph">swap(frontier, next);
+sleep(1);
+</code></pre>
+<h2 id="graph-traversal">Graph Traversal</h2>
+<p>GraphEasy has graph-aware loops, so users do not need to manually index CSR arrays.</p>
+<h3 id="vertices">Vertices</h3>
+<pre><code class="language-graph">for v in G.nodes {
+  print v;
+}
+</code></pre>
+<h3 id="edges">Edges</h3>
+<pre><code class="language-graph">for (u, v) in G.edges {
+  print u;
+  print v;
+}
+</code></pre>
+<h3 id="neighbors">Neighbors</h3>
+<pre><code class="language-graph">for u in G.neighbors(v) {
+  print u;
+}
+</code></pre>
+<p>Traversal direction follows the graph's <code>directed</code> flag: on an undirected graph
+both endpoints see each other, on a directed graph the loop follows outgoing
+edges. There are no separate <code>out</code> / <code>in</code> neighbor loop keywords in the current
+grammar.</p>
+<h3 id="set-iteration">Set Iteration</h3>
+<pre><code class="language-graph">for each element v in frontier {
+  print v;
+}
+</code></pre>
+<h2 id="sets">Sets</h2>
+<p>Sets are used for frontiers, candidate vertices, clique state, visited vertices, and subgraph filters.</p>
+<pre><code class="language-graph">set empty = {};
+set frontier = {0};
+
+frontier.add(1);
+frontier.remove(0);
+
+if (frontier.contains(1)) {
+  print &quot;present&quot;;
+}
+
+int n = frontier.size();
+int v = frontier.pop();
+</code></pre>
+<p>Set expressions support union and intersection.</p>
+<pre><code class="language-graph">set A = {1, 2, 3};
+set B = {2, 3, 4};
+set C = A intersect B;
+set D = A union B;
+</code></pre>
+<h2 id="graph-comprehension">Graph Comprehension</h2>
+<p>A comprehension builds a subgraph of an existing graph. The condition filters
+vertices; the result keeps the edges among the vertices that survive.</p>
+<pre><code class="language-graph">graph High = [G where degree &gt; 2];
+graph Near = [G where connected with 0];
+graph Cyc  = [G where cycle];
+</code></pre>
+<p>Conditions combine with <code>&amp;&amp;</code> and <code>||</code>.</p>
+<pre><code class="language-graph">graph Both = [G where degree &gt; 1 &amp;&amp; connected with 0];
+</code></pre>
+<p>The supported conditions are:</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Keeps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>degree &gt; 2</code></td>
+<td>vertices whose degree satisfies the comparison</td>
+</tr>
+<tr>
+<td><code>connected with 0</code></td>
+<td>vertices reachable from vertex <code>0</code></td>
+</tr>
+<tr>
+<td><code>cycle</code></td>
+<td>vertices that lie on a cycle</td>
+</tr>
+</tbody>
+</table>
+<p>A worked example on a directed graph with one cycle:</p>
+<pre><code class="language-graph">graph G {
+  directed: true;
+  nodes: 0, 1, 2, 3, 4;
+  edges: 0-&gt;1, 1-&gt;2, 2-&gt;0, 1-&gt;3, 3-&gt;4;
+};
+
+graph Cyc = [G where cycle];
+
+print numVertices(Cyc);
+</code></pre>
+<p>The cycle filter keeps <code>0</code>, <code>1</code>, and <code>2</code>, so the program prints <code>3</code>.</p>
+<h2 id="graph-mutation">Graph Mutation</h2>
+<p>Graphs can be updated inside a program with method calls on the graph. The old
+<code>add ... to G;</code> / <code>remove ... from G;</code> statements are not part of the current
+grammar.</p>
+<pre><code class="language-graph">G.addNodes(4);
+G.addNodes(5, 6, 7);
+G.addEdges(2-&gt;4);
+G.addEdges(5-&gt;6, 6-&gt;7);
+
+G.removeNodes(4);
+G.removeEdges(2-&gt;4);
+</code></pre>
+<p>Edge endpoints may be integer expressions; declarations stay literal.</p>
+<h2 id="built-in-functions">Built-In Functions</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Return</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>numVertices(G)</code></td>
+<td><code>int</code></td>
+<td>Number of vertices</td>
+</tr>
+<tr>
+<td><code>numEdges(G)</code></td>
+<td><code>int</code></td>
+<td>Number of logical edges</td>
+</tr>
+<tr>
+<td><code>degree(G, v)</code></td>
+<td><code>int</code></td>
+<td>Degree of <code>v</code>; on directed graphs this is in-degree plus out-degree</td>
+</tr>
+<tr>
+<td><code>outDegree(G, v)</code></td>
+<td><code>int</code></td>
+<td>Outgoing degree</td>
+</tr>
+<tr>
+<td><code>inDegree(G, v)</code></td>
+<td><code>int</code></td>
+<td>Incoming degree</td>
+</tr>
+<tr>
+<td><code>hasEdge(G, u, v)</code></td>
+<td><code>bool</code></td>
+<td>Whether edge <code>u -&gt; v</code> exists; direction-sensitive on directed graphs</td>
+</tr>
+<tr>
+<td><code>weight(G, u, v)</code></td>
+<td><code>int</code></td>
+<td>Edge weight, or <code>1</code> for an unweighted existing edge</td>
+</tr>
+<tr>
+<td><code>neighbors(G, v)</code></td>
+<td><code>set</code></td>
+<td>Neighbor set of <code>v</code></td>
+</tr>
+<tr>
+<td><code>subgraph(G, S)</code></td>
+<td><code>graph</code></td>
+<td>Induced subgraph on vertex set <code>S</code></td>
+</tr>
+<tr>
+<td><code>degreeOrder(G)</code></td>
+<td><code>int[]</code></td>
+<td>Degree-based ordering array</td>
+</tr>
+<tr>
+<td><code>orient(G, order)</code></td>
+<td><code>graph</code></td>
+<td>Directed graph oriented by an ordering</td>
+</tr>
+<tr>
+<td><code>setSize(S)</code></td>
+<td><code>int</code></td>
+<td>Size of set <code>S</code></td>
+</tr>
+<tr>
+<td><code>min(a, b)</code></td>
+<td><code>int</code> or <code>real</code></td>
+<td>Minimum value</td>
+</tr>
+<tr>
+<td><code>max(a, b)</code></td>
+<td><code>int</code> or <code>real</code></td>
+<td>Maximum value</td>
+</tr>
+<tr>
+<td><code>timer()</code></td>
+<td><code>real</code></td>
+<td>Current timestamp</td>
+</tr>
+</tbody>
+</table>
+<p>Edge helper functions are also available for edge values: <code>edgeSrc(e)</code>, <code>edgeDst(e)</code>, and <code>edgeWeight(e)</code>.</p>
+<h2 id="built-in-queries">Built-In Queries</h2>
+<p>GraphEasy has a query form for quick graph queries:</p>
+<pre><code class="language-graph">query result : &quot;bfs&quot; of G;
+print result;
+</code></pre>
+<p>The query name is a string. Runtime support determines which query names are implemented. For benchmark and research work, the project usually writes the full algorithm in GraphEasy so the behavior is explicit.</p>
+<h2 id="static-visualization">Static Visualization</h2>
+<p>GraphEasy can write static graph images.</p>
+<pre><code class="language-graph">draw G to &quot;network.png&quot;;
+</code></pre>
+<p>The output format is inferred from the filename. SVG, PNG, PDF, and DOT are supported by the current drawing path.</p>
+<h3 id="layouts">Layouts</h3>
+<pre><code class="language-graph">draw G to &quot;network.svg&quot; {
+  layout: &quot;force&quot;;
+};
+</code></pre>
+<p>Available layout names are:</p>
+<table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"auto"</code></td>
+<td>Default choice</td>
+</tr>
+<tr>
+<td><code>"hierarchical"</code></td>
+<td>Directed flow, trees, DAG-like graphs</td>
+</tr>
+<tr>
+<td><code>"force"</code></td>
+<td>General network structure</td>
+</tr>
+<tr>
+<td><code>"radial"</code></td>
+<td>Center-out views</td>
+</tr>
+<tr>
+<td><code>"circular"</code></td>
+<td>Small graphs and cycle-heavy examples</td>
+</tr>
+<tr>
+<td><code>"clustered"</code></td>
+<td>Grouped visual structure</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-complete-drawing">A Complete Drawing</h3>
+<p>Here is a full program. It colours two halves of a graph by a group array, then
+draws the result:</p>
+<pre><code class="language-graph">graph G {
+  nodes: 0, 1, 2, 3, 4, 5, 6, 7;
+  edges: 0-&gt;1, 1-&gt;2, 2-&gt;3, 3-&gt;0, 0-&gt;4, 4-&gt;5, 5-&gt;6, 6-&gt;7, 7-&gt;4, 2-&gt;6;
+};
+
+int n = numVertices(G);
+int group[n];
+int i = 0;
+while (i &lt; n) {
+  group[i] = 0;
+  i = i + 1;
+}
+group[4] = 1;
+group[5] = 1;
+group[6] = 1;
+group[7] = 1;
+
+draw G to &quot;graph.png&quot; {
+  layout: &quot;force&quot;;
+  vertices {
+    labels: true;
+    color: categorical(group);
+  }
+};
+</code></pre>
+<p>The program writes this image:</p>
+<p><img alt="A force-directed drawing of an eight-vertex graph, coloured by group" src="../assets/graph_draw.png" /></p>
+<p>The array has to be declared with the vertex count, as above (<code>int group[n]</code>). An
+array with a literal size and an initializer (<code>int group[8] = [0, 0, 0, 0, 1, 1,
+1, 1];</code>) is rejected by the drawing path with "draw array has no size metadata".</p>
+<h3 id="vertex-colors-and-sizes">Vertex Colors And Sizes</h3>
+<p><code>categorical(values)</code> gives each distinct value its own colour, which suits
+component ids or colouring classes. <code>continuous(values)</code> maps a numeric score to
+a scale, which suits PageRank, degree, or centrality.</p>
+<pre><code class="language-graph">draw G to &quot;rank.svg&quot; {
+  layout: &quot;force&quot;;
+  vertices {
+    labels: true;
+    color: continuous(rank);
+    size: continuous(rank);
+  }
+};
+</code></pre>
+<p>Directed graphs are drawn with arrows. Weighted graphs can label their edges
+with the <code>edges</code> block shown below.</p>
+<h3 id="edge-labels">Edge Labels</h3>
+<p>Weighted graphs can show edge labels.</p>
+<pre><code class="language-graph">draw G to &quot;weighted.svg&quot; {
+  layout: &quot;hierarchical&quot;;
+  edges {
+    labels: true;
+  }
+};
+</code></pre>
+<p>Directed graphs are drawn with arrows.</p>
+<h2 id="complete-example-bron-kerbosch-neighbor-helper">Complete Example: Bron-Kerbosch Neighbor Helper</h2>
+<p>This example shows how neighbor traversal replaces the manual "incident edges
+then remove <code>v</code>" dance. The loop walks the adjacency of <code>v</code> directly.</p>
+<pre><code class="language-graph">fn set neighborsOf(graph G, int v) {
+  set Nv = {};
+  for u in G.neighbors(v) {
+    Nv.add(u);
+  }
+  return Nv;
+}
+</code></pre>
+<p>The full Bron-Kerbosch walkthrough is in the <a href="../tutorial/">worked example</a>.</p>
+<h2 id="current-notes">Current Notes</h2>
+<ul>
+<li>Graphs are undirected unless the <code>directed</code> flag is present.</li>
+<li><code>for u in G.neighbors(v)</code> follows the graph's direction setting.</li>
+<li>For benchmark algorithms, prefer writing the full algorithm in GraphEasy rather than hiding it behind a query string.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
